@@ -1316,7 +1316,7 @@ function populateBiodataForm(user, bio) {
   document.getElementById('bioTempatLahir').value = (bio && bio.tempat_lahir) || '';
   document.getElementById('bioTanggalLahir').value = (bio && bio.tanggal_lahir) || '';
   const elStatus = document.getElementById('bioStatusKepesertaan');
-  if (elStatus) elStatus.value = (bio && bio.status_kepesertaan) || 'Peserta';
+  if (elStatus) elStatus.value = getMemberStatusKepesertaan(bio) || 'Peserta';
 
   const standardJobs = ['PNS', 'PEG.SWASTA', 'WIRAUSAHA', 'TNI/POLRI', 'PETANI', 'NELAYAN', 'TIDAK BEKERJA'];
   const selJob = document.getElementById('bioPekerjaanSelect');
@@ -1431,7 +1431,7 @@ function renderBiodataSummary(bio) {
         .filter(Boolean)
         .join(' - ') || '-'
     },
-    { label: 'Status Kepesertaan', value: bio.status_kepesertaan || (bio.status_aktif !== false ? 'Peserta' : 'Nonaktif') },
+    { label: 'Status Kepesertaan', value: getMemberStatusKepesertaan(bio) || (bio.status_aktif !== false ? 'Peserta' : 'Nonaktif') },
     {
       label: 'Lokasi Google Maps',
       value: bio.google_maps_url
@@ -5553,7 +5553,7 @@ function showDetailBiodataAnggota(memberKey) {
           </div>
           <div style="display:flex; justify-content:space-between; gap:10px;">
             <span style="color:#64748b;">Status Kepesertaan:</span>
-            <strong style="color:var(--primary);">${member.status_kepesertaan || 'Peserta'}</strong>
+            <strong style="color:var(--primary);">${getMemberStatusKepesertaan(member) || 'Peserta'}</strong>
           </div>
           <div style="display:flex; justify-content:space-between; gap:10px;">
             <span style="color:#64748b;">No. HP / WA:</span>
@@ -5781,11 +5781,33 @@ let liveSpinState = {
   history: []
 };
 
+function getMemberStatusKepesertaan(member) {
+  if (!member || typeof member !== 'object') return null;
+  if (member.Status_Kepersertaan !== undefined) return member.Status_Kepersertaan;
+  if (member.status_kepersertaan !== undefined) return member.status_kepersertaan;
+  if (member.status_kepesertaan !== undefined) return member.status_kepesertaan;
+  if (member.Status_Kepesertaan !== undefined) return member.Status_Kepesertaan;
+  const dynamicKey = Object.keys(member).find((k) => {
+    const kl = k.toLowerCase();
+    return kl === 'status_kepersertaan' || kl === 'status_kepesertaan';
+  });
+  return dynamicKey ? member[dynamicKey] : null;
+}
+
 function isEligibleStatusKepesertaan(member) {
-  const raw = member ? member.status_kepesertaan : null;
+  const raw = getMemberStatusKepesertaan(member);
   if (raw === null || raw === undefined) return true;
   const normalized = String(raw).trim().toLowerCase();
   return normalized === '' || normalized === 'peserta' || normalized === 'null';
+}
+
+function filterEligibleCandidateNames(candidateNames) {
+  if (!Array.isArray(candidateNames)) return [];
+  return candidateNames.filter((rawName) => {
+    const member = findAnggotaByNameOrId(rawName, null);
+    if (!member) return true;
+    return isEligibleStatusKepesertaan(member);
+  });
 }
 
 function getMemberJumlahIkutArisan(member) {
@@ -5906,17 +5928,25 @@ function getEligibleWheelSlots() {
 }
 
 function getActiveWheelCandidateNames() {
-  if (!isUserAdmin() && Array.isArray(liveSpinState.candidates) && liveSpinState.candidates.length > 0) {
-    return liveSpinState.candidates;
-  }
   const eligibleSlots = getEligibleWheelSlots();
+  if (!isUserAdmin() && Array.isArray(liveSpinState.candidates) && liveSpinState.candidates.length > 0) {
+    if (isWheelCurrentlySpinning || liveSpinState.status === 'SPINNING') {
+      return liveSpinState.candidates;
+    }
+    const sanitizedRemote = filterEligibleCandidateNames(liveSpinState.candidates);
+    if (liveSpinState.status === 'IDLE' && (!Array.isArray(liveSpinState.history) || liveSpinState.history.length === 0) && eligibleSlots.length > 0) {
+      return eligibleSlots.map((slot) => slot.displayName);
+    }
+    if (sanitizedRemote.length > 0) return sanitizedRemote;
+  }
   const selectedSlots = eligibleSlots.filter((slot) => checkedSpinCandidatesMap[slot.slotKey] !== false);
 
   if (selectedSlots.length > 0) {
     return spreadCandidateSlotsNonAdjacent(selectedSlots).map((slot) => slot.displayName);
   }
   if (Array.isArray(liveSpinState.candidates) && liveSpinState.candidates.length > 0) {
-    return liveSpinState.candidates;
+    const sanitized = filterEligibleCandidateNames(liveSpinState.candidates);
+    if (sanitized.length > 0) return sanitized;
   }
   return eligibleSlots.map((slot) => slot.displayName);
 }
@@ -6060,10 +6090,13 @@ function drawArisanWheel(angleRad = 0, candidatesInput = null) {
   const cy = height / 2;
   const radius = Math.min(cx, cy) - 10;
 
-  const candidates =
+  const rawCandidates =
     Array.isArray(candidatesInput) && candidatesInput.length > 0
       ? candidatesInput
       : getActiveWheelCandidateNames();
+  const candidates = isWheelCurrentlySpinning
+    ? rawCandidates
+    : filterEligibleCandidateNames(rawCandidates);
 
   ctx.clearRect(0, 0, width, height);
 
@@ -6599,9 +6632,20 @@ function applyIncomingSpinState(remoteState, isInitialBoot = false) {
   const historyChanged = incomingHistory.length !== currentHistory.length;
   const officialChanged = remoteState.official_history_id !== liveSpinState.official_history_id;
 
+  const incomingCandidatesRaw = Array.isArray(remoteState.candidates) ? remoteState.candidates : liveSpinState.candidates;
+  const sanitizedIncomingCandidates =
+    remoteState.status === 'SPINNING'
+      ? incomingCandidatesRaw
+      : filterEligibleCandidateNames(incomingCandidatesRaw);
+  const effectiveCandidates =
+    remoteState.status === 'IDLE' && incomingHistory.length === 0 && cachedAnggotaList && cachedAnggotaList.length > 0
+      ? getActiveWheelCandidateNames()
+      : sanitizedIncomingCandidates;
+
   liveSpinState = {
     ...liveSpinState,
     ...remoteState,
+    candidates: effectiveCandidates,
     history: incomingHistory
   };
 
@@ -7390,7 +7434,7 @@ if (biodataForm) {
           }
           return sel || null;
         })(),
-        status_kepesertaan: (document.getElementById('bioStatusKepesertaan') && document.getElementById('bioStatusKepesertaan').value) || 'Peserta',
+        Status_Kepersertaan: (document.getElementById('bioStatusKepesertaan') && document.getElementById('bioStatusKepesertaan').value) || 'Peserta',
         no_hp: document.getElementById('bioNoHp').value.trim(),
         email: document.getElementById('bioEmail').value.trim() || null,
         alamat: document.getElementById('bioAlamat').value.trim(),
