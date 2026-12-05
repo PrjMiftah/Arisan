@@ -399,56 +399,175 @@
     .stats-bar {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 13px;
+      gap: 14px;
       margin-bottom: 24px;
     }
 
     .stat-card {
-      background: var(--surface);
+      position: relative;
+      background: linear-gradient(155deg, #f8fafc 0%, #ffffff 100%);
       border: 1.5px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 15px;
+      border-top-width: 4px;
+      border-radius: 16px;
+      padding: 18px 14px;
+      min-height: 112px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 5px;
-      transition: all 0.2s ease;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
 
     .stat-card.clickable-stat {
       cursor: pointer;
-      background: #ffffff;
-      border-color: #99f6e4;
-      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.06);
     }
 
     .stat-card.clickable-stat:hover {
       transform: translateY(-3px);
-      border-color: var(--primary);
-      box-shadow: 0 10px 22px rgba(15, 118, 110, 0.14);
+      box-shadow: 0 12px 24px rgba(15, 118, 110, 0.14);
     }
 
     .stat-card .stat-title {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.6px;
       color: var(--text-muted);
-      font-weight: 700;
+      font-weight: 800;
+      line-height: 1.3;
     }
 
     .stat-card .stat-value {
-      font-size: 1.18rem;
+      font-size: 1.24rem;
       font-weight: 800;
       color: var(--text-main);
+      line-height: 1.25;
+      letter-spacing: -0.2px;
     }
 
     .stat-card .stat-sub {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--primary);
       font-weight: 600;
-      display: flex;
+      display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 4px;
+      line-height: 1.35;
+      margin-top: 2px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.08);
+    }
+
+    /* Variasi warna dasar harmonis per kartu statistik */
+    .stat-card.stat-periode {
+      background: linear-gradient(155deg, #eff6ff 0%, #f8fbff 60%, #ffffff 100%);
+      border-color: #bfdbfe;
+      border-top-color: #2563eb;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
+    }
+
+    .stat-card.stat-periode .stat-title {
+      color: #1e40af;
+    }
+
+    .stat-card.stat-periode .stat-value {
+      font-size: 1.08rem;
+      color: #0f172a;
+    }
+
+    .stat-card.stat-periode .stat-sub {
+      color: #1d4ed8;
+      background: rgba(37, 99, 235, 0.1);
+    }
+
+    .stat-card.stat-arisan {
+      background: linear-gradient(155deg, #f0fdfa 0%, #f7fefc 60%, #ffffff 100%);
+      border-color: #99f6e4;
+      border-top-color: #0f766e;
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.08);
+    }
+
+    .stat-card.stat-arisan .stat-title {
+      color: #0f766e;
+    }
+
+    .stat-card.stat-arisan .stat-value {
+      color: #115e59;
+    }
+
+    .stat-card.stat-arisan.clickable-stat:hover {
+      border-color: #0f766e;
+      box-shadow: 0 12px 24px rgba(15, 118, 110, 0.16);
+    }
+
+    .stat-card.stat-lain {
+      background: linear-gradient(155deg, #ecfdf5 0%, #f6fef9 60%, #ffffff 100%);
+      border-color: #a7f3d0;
+      border-top-color: #059669;
+      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.08);
+    }
+
+    .stat-card.stat-lain .stat-title {
+      color: #047857;
+    }
+
+    .stat-card.stat-lain .stat-value {
+      color: #065f46;
+    }
+
+    .stat-card.stat-lain.clickable-stat:hover {
+      border-color: #059669;
+      box-shadow: 0 12px 24px rgba(5, 150, 105, 0.16);
+    }
+
+    .stat-card.stat-pengeluaran {
+      background: linear-gradient(155deg, #fff1f2 0%, #fff8f8 60%, #ffffff 100%);
+      border-color: #fecdd3;
+      border-top-color: #e11d48;
+      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.08);
+    }
+
+    .stat-card.stat-pengeluaran .stat-title {
+      color: #be123c;
+    }
+
+    .stat-card.stat-pengeluaran .stat-value {
+      color: #9f1239;
+    }
+
+    .stat-card.stat-pengeluaran.clickable-stat:hover {
+      border-color: #e11d48;
+      box-shadow: 0 12px 24px rgba(225, 29, 72, 0.16);
+    }
+
+    .stat-card.stat-saldo {
+      background: linear-gradient(145deg, #0f766e 0%, #115e59 100%);
+      border-color: #0f766e;
+      border-top-color: #2dd4bf;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.24);
+    }
+
+    .stat-card.stat-saldo .stat-title {
+      color: #ccfbf1;
+    }
+
+    .stat-card.stat-saldo .stat-value {
+      color: #ffffff;
+      font-size: 1.28rem;
+    }
+
+    .stat-card.stat-saldo .stat-sub {
+      color: #f0fdfa;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .stat-card.stat-saldo.clickable-stat:hover {
+      border-color: #2dd4bf;
+      box-shadow: 0 14px 28px rgba(15, 118, 110, 0.34);
     }
 
     /* Filter Pills Transparansi Per Jenis Pembayaran */
@@ -1767,35 +1886,33 @@
 
         <!-- Ringkasan Statistik Kas & Transparansi -->
         <div class="stats-bar">
-          <div class="stat-card">
-            <span class="stat-title">Periode Aktif</span>
+          <div class="stat-card stat-periode">
+            <span class="stat-title">📅 Periode Aktif</span>
             <span class="stat-value" id="statPeriodeAktif">-</span>
             <span class="stat-sub" id="statTanggalPeriode">Memuat jadwal dari Supabase...</span>
           </div>
 
-          <div class="stat-card clickable-stat" id="statCardPemasukanArisan"
+          <div class="stat-card stat-arisan clickable-stat" id="statCardPemasukanArisan"
             title="Klik untuk melihat rincian Pemasukan Periode Arisan">
-            <span class="stat-title">Pemasukan Uang Arisan</span>
+            <span class="stat-title">💰 Pemasukan Uang Arisan</span>
             <span class="stat-value" id="statTotalMasukArisan">Rp 0</span>
           </div>
 
-          <div class="stat-card clickable-stat" id="statCardPemasukanLain"
+          <div class="stat-card stat-lain clickable-stat" id="statCardPemasukanLain"
             title="Klik untuk melihat rincian transparan per Jenis Pembayaran (Zakat, Sumbangan, dll)">
-            <span class="stat-title">Pemasukan Lainnya</span>
+            <span class="stat-title">📥 Pemasukan Lainnya</span>
             <span class="stat-value" id="statTotalMasukLain">Rp 0</span>
-            <span class="stat-sub">🔍 Klik Rincian Per Jenis Bayar</span>
           </div>
 
-          <div class="stat-card clickable-stat" id="statCardTotalPengeluaran"
+          <div class="stat-card stat-pengeluaran clickable-stat" id="statCardTotalPengeluaran"
             title="Klik untuk melihat rincian Total Pengeluaran">
-            <span class="stat-title">Total Pengeluaran</span>
+            <span class="stat-title">📤 Total Pengeluaran</span>
             <span class="stat-value" id="statTotalKeluar">Rp 0</span>
-            <span class="stat-sub" id="statSubTotalKeluar">🔍 Klik Rincian Pengeluaran</span>
           </div>
 
-          <div class="stat-card clickable-stat" id="statCardSaldoKas"
+          <div class="stat-card stat-saldo clickable-stat" id="statCardSaldoKas"
             title="Klik untuk melihat rincian Saldo Kas Keluarga (Pemasukan vs Pengeluaran)">
-            <span class="stat-title">Saldo Kas Keluarga</span>
+            <span class="stat-title">🏦 Saldo Kas Keluarga</span>
             <span class="stat-value" id="statSaldoKas">Rp 0</span>
             <span class="stat-sub" id="statPemenangTerakhir">🔍 Klik Rincian Saldo Kas</span>
           </div>
@@ -3011,24 +3128,6 @@
               </div>
             </div>
 
-            <!-- KARTU INFORMASI LAYAR PENONTON (MUNCUL UNTUK PESERTA NON-ADMIN) -->
-            <div class="card-box hidden" id="viewerLiveSpinInfoCard"
-              style="background:linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%); border:1.5px solid var(--primary-border);">
-              <h4 style="color:var(--primary); margin-bottom:8px;">📡 Mode Penonton Live Undian Arisan</h4>
-              <p style="font-size:0.88rem; color:var(--text-secondary); line-height:1.55; margin-bottom:12px;">
-                Layar Anda terhubung langsung secara <strong>Real-Time</strong> dengan ruang undian Admin. Saat
-                <strong>User Admin</strong> menekan tombol <strong>Putar Roda Undian</strong>, roda di samping akan
-                otomatis berputar serentak di perangkat Anda!
-              </p>
-              <div
-                style="background:#ffffff; border:1px solid var(--border-light); border-radius:10px; padding:12px 14px; font-size:0.83rem; color:var(--text-main);">
-                <div>✅ <strong>Transparan & Serentak:</strong> Seluruh anggota melihat putaran dan kandidat yang sama.
-                </div>
-                <div style="margin-top:6px;">✅ <strong>Riwayat Setiap Putaran:</strong> Apabila dilakukan lebih dari 1
-                  kali putaran (misal Putaran ke-1, ke-2, ke-3), seluruh hasilnya tercatat lengkap di <strong>Tabel
-                    History Putaran</strong> di bawah beserta putaran mana yang disahkan sebagai pemenang.</div>
-              </div>
-            </div>
           </div>
         </div>
 
@@ -3926,7 +4025,7 @@
     </div>
   </div>
 
-  <script src="js/app.js?v=20261103g"></script>
+  <script src="js/app.js?v=20261205a"></script>
 </body>
 
 </html>

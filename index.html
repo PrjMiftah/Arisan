@@ -330,15 +330,17 @@
       gap: 6px;
       transition: all 0.2s ease;
     }
+
     .filter-pill-btn:hover {
       background: #f1f5f9;
       border-color: #94a3b8;
     }
+
     .filter-pill-btn.active {
       background: var(--primary);
       color: #ffffff !important;
       border-color: var(--primary) !important;
-      box-shadow: 0 2px 6px rgba(15,118,110,0.25);
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25);
     }
 
     .sub-tab-nav.three-cols {
@@ -399,56 +401,175 @@
     .stats-bar {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 13px;
+      gap: 14px;
       margin-bottom: 24px;
     }
 
     .stat-card {
-      background: var(--surface);
+      position: relative;
+      background: linear-gradient(155deg, #f8fafc 0%, #ffffff 100%);
       border: 1.5px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 15px;
+      border-top-width: 4px;
+      border-radius: 16px;
+      padding: 18px 14px;
+      min-height: 112px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 5px;
-      transition: all 0.2s ease;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
 
     .stat-card.clickable-stat {
       cursor: pointer;
-      background: #ffffff;
-      border-color: #99f6e4;
-      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.06);
     }
 
     .stat-card.clickable-stat:hover {
       transform: translateY(-3px);
-      border-color: var(--primary);
-      box-shadow: 0 10px 22px rgba(15, 118, 110, 0.14);
+      box-shadow: 0 12px 24px rgba(15, 118, 110, 0.14);
     }
 
     .stat-card .stat-title {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.6px;
       color: var(--text-muted);
-      font-weight: 700;
+      font-weight: 800;
+      line-height: 1.3;
     }
 
     .stat-card .stat-value {
-      font-size: 1.18rem;
+      font-size: 1.24rem;
       font-weight: 800;
       color: var(--text-main);
+      line-height: 1.25;
+      letter-spacing: -0.2px;
     }
 
     .stat-card .stat-sub {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--primary);
       font-weight: 600;
-      display: flex;
+      display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 4px;
+      line-height: 1.35;
+      margin-top: 2px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.08);
+    }
+
+    /* Variasi warna dasar harmonis per kartu statistik */
+    .stat-card.stat-periode {
+      background: linear-gradient(155deg, #eff6ff 0%, #f8fbff 60%, #ffffff 100%);
+      border-color: #bfdbfe;
+      border-top-color: #2563eb;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
+    }
+
+    .stat-card.stat-periode .stat-title {
+      color: #1e40af;
+    }
+
+    .stat-card.stat-periode .stat-value {
+      font-size: 1.08rem;
+      color: #0f172a;
+    }
+
+    .stat-card.stat-periode .stat-sub {
+      color: #1d4ed8;
+      background: rgba(37, 99, 235, 0.1);
+    }
+
+    .stat-card.stat-arisan {
+      background: linear-gradient(155deg, #f0fdfa 0%, #f7fefc 60%, #ffffff 100%);
+      border-color: #99f6e4;
+      border-top-color: #0f766e;
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.08);
+    }
+
+    .stat-card.stat-arisan .stat-title {
+      color: #0f766e;
+    }
+
+    .stat-card.stat-arisan .stat-value {
+      color: #115e59;
+    }
+
+    .stat-card.stat-arisan.clickable-stat:hover {
+      border-color: #0f766e;
+      box-shadow: 0 12px 24px rgba(15, 118, 110, 0.16);
+    }
+
+    .stat-card.stat-lain {
+      background: linear-gradient(155deg, #ecfdf5 0%, #f6fef9 60%, #ffffff 100%);
+      border-color: #a7f3d0;
+      border-top-color: #059669;
+      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.08);
+    }
+
+    .stat-card.stat-lain .stat-title {
+      color: #047857;
+    }
+
+    .stat-card.stat-lain .stat-value {
+      color: #065f46;
+    }
+
+    .stat-card.stat-lain.clickable-stat:hover {
+      border-color: #059669;
+      box-shadow: 0 12px 24px rgba(5, 150, 105, 0.16);
+    }
+
+    .stat-card.stat-pengeluaran {
+      background: linear-gradient(155deg, #fff1f2 0%, #fff8f8 60%, #ffffff 100%);
+      border-color: #fecdd3;
+      border-top-color: #e11d48;
+      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.08);
+    }
+
+    .stat-card.stat-pengeluaran .stat-title {
+      color: #be123c;
+    }
+
+    .stat-card.stat-pengeluaran .stat-value {
+      color: #9f1239;
+    }
+
+    .stat-card.stat-pengeluaran.clickable-stat:hover {
+      border-color: #e11d48;
+      box-shadow: 0 12px 24px rgba(225, 29, 72, 0.16);
+    }
+
+    .stat-card.stat-saldo {
+      background: linear-gradient(145deg, #0f766e 0%, #115e59 100%);
+      border-color: #0f766e;
+      border-top-color: #2dd4bf;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.24);
+    }
+
+    .stat-card.stat-saldo .stat-title {
+      color: #ccfbf1;
+    }
+
+    .stat-card.stat-saldo .stat-value {
+      color: #ffffff;
+      font-size: 1.28rem;
+    }
+
+    .stat-card.stat-saldo .stat-sub {
+      color: #f0fdfa;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .stat-card.stat-saldo.clickable-stat:hover {
+      border-color: #2dd4bf;
+      box-shadow: 0 14px 28px rgba(15, 118, 110, 0.34);
     }
 
     /* Filter Pills Transparansi Per Jenis Pembayaran */
@@ -1195,6 +1316,19 @@
       font-weight: 600;
       color: var(--text-main);
       cursor: pointer;
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    .candidate-check-item span {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      display: block;
     }
 
     .candidate-check-item input[type="checkbox"] {
@@ -1767,33 +1901,33 @@
 
         <!-- Ringkasan Statistik Kas & Transparansi -->
         <div class="stats-bar">
-          <div class="stat-card">
-            <span class="stat-title">Periode Aktif</span>
+          <div class="stat-card stat-periode">
+            <span class="stat-title">📅 Periode Aktif</span>
             <span class="stat-value" id="statPeriodeAktif">-</span>
             <span class="stat-sub" id="statTanggalPeriode">Memuat jadwal dari Supabase...</span>
           </div>
 
-          <div class="stat-card clickable-stat" id="statCardPemasukanArisan"
+          <div class="stat-card stat-arisan clickable-stat" id="statCardPemasukanArisan"
             title="Klik untuk melihat rincian Pemasukan Periode Arisan">
-            <span class="stat-title">Pemasukan Uang Arisan</span>
+            <span class="stat-title">💰 Pemasukan Uang Arisan</span>
             <span class="stat-value" id="statTotalMasukArisan">Rp 0</span>
           </div>
 
-          <div class="stat-card clickable-stat" id="statCardPemasukanLain"
+          <div class="stat-card stat-lain clickable-stat" id="statCardPemasukanLain"
             title="Klik untuk melihat rincian transparan per Jenis Pembayaran (Zakat, Sumbangan, dll)">
-            <span class="stat-title">Pemasukan Lainnya</span>
+            <span class="stat-title">📥 Pemasukan Lainnya</span>
             <span class="stat-value" id="statTotalMasukLain">Rp 0</span>
           </div>
 
-          <div class="stat-card clickable-stat" id="statCardTotalPengeluaran"
+          <div class="stat-card stat-pengeluaran clickable-stat" id="statCardTotalPengeluaran"
             title="Klik untuk melihat rincian Total Pengeluaran">
-            <span class="stat-title">Total Pengeluaran</span>
+            <span class="stat-title">📤 Total Pengeluaran</span>
             <span class="stat-value" id="statTotalKeluar">Rp 0</span>
           </div>
 
-          <div class="stat-card clickable-stat" id="statCardSaldoKas"
+          <div class="stat-card stat-saldo clickable-stat" id="statCardSaldoKas"
             title="Klik untuk melihat rincian Saldo Kas Keluarga (Pemasukan vs Pengeluaran)">
-            <span class="stat-title">Saldo Kas Keluarga</span>
+            <span class="stat-title">🏦 Saldo Kas Keluarga</span>
             <span class="stat-value" id="statSaldoKas">Rp 0</span>
             <span class="stat-sub" id="statPemenangTerakhir">🔍 Klik Rincian Saldo Kas</span>
           </div>
@@ -2423,6 +2557,33 @@
                 </div>
               </div>
 
+              <!-- PENGATURAN DURASI SPIN BERPUTAR KHUSUS ADMIN (Default 60 detik) -->
+              <div class="form-group"
+                style="margin-bottom:14px; background:var(--primary-light); border:1.5px solid var(--primary-border); border-radius:10px; padding:10px 14px;">
+                <label for="liveSpinDurationInput"
+                  style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; gap:6px;">
+                  <span style="font-weight:700; color:var(--primary); font-size:0.86rem;">⏱️ Durasi Roda Spin Berputar
+                    (Detik):</span>
+                  <span
+                    style="font-size:0.75rem; font-weight:700; color:var(--primary); background:#ffffff; padding:2px 8px; border-radius:6px; border:1px solid var(--primary-border);">Default:
+                    60 Detik</span>
+                </label>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <button type="button" class="btn-secondary btn-sm" id="btnDecreaseSpinDuration"
+                    style="font-size:1.15rem; font-weight:800; padding:6px 14px; min-width:42px; background:#fff; line-height:1;"
+                    title="Kurangi 5 detik">−</button>
+                  <input type="number" id="liveSpinDurationInput" min="5" max="300" step="5" value="60"
+                    style="text-align:center; font-weight:800; font-size:1.05rem; width:90px; padding:6px 10px; border:1.5px solid var(--primary); border-radius:8px; background:#fff; color:var(--primary);" />
+                  <button type="button" class="btn-secondary btn-sm" id="btnIncreaseSpinDuration"
+                    style="font-size:1.15rem; font-weight:800; padding:6px 14px; min-width:42px; background:#fff; line-height:1;"
+                    title="Tambah 5 detik">+</button>
+                  <span style="font-size:0.85rem; font-weight:700; color:var(--text-main);">Detik</span>
+                </div>
+                <small style="display:block; margin-top:4px; font-size:0.74rem; color:var(--text-muted);">
+                  Dapat diatur dengan tombol + / − atau diketik langsung sesuai kebutuhan undian.
+                </small>
+              </div>
+
               <button type="button" class="btn-spin-live" id="btnTriggerLiveSpin">
                 <span>🎡</span>
                 <span id="btnTriggerLiveSpinText">PUTAR RODA UNDIAN SEKARANG (LIVE KE SEMUA CLIENT)</span>
@@ -2437,24 +2598,6 @@
               </div>
             </div>
 
-            <!-- KARTU INFORMASI LAYAR PENONTON (MUNCUL UNTUK PESERTA NON-ADMIN) -->
-            <div class="card-box hidden" id="viewerLiveSpinInfoCard"
-              style="background:linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%); border:1.5px solid var(--primary-border);">
-              <h4 style="color:var(--primary); margin-bottom:8px;">📡 Mode Penonton Live Undian Arisan</h4>
-              <p style="font-size:0.88rem; color:var(--text-secondary); line-height:1.55; margin-bottom:12px;">
-                Layar Anda terhubung langsung secara <strong>Real-Time</strong> dengan ruang undian Admin. Saat
-                <strong>User Admin</strong> menekan tombol <strong>Putar Roda Undian</strong>, roda di samping akan
-                otomatis berputar serentak di perangkat Anda!
-              </p>
-              <div
-                style="background:#ffffff; border:1px solid var(--border-light); border-radius:10px; padding:12px 14px; font-size:0.83rem; color:var(--text-main);">
-                <div>✅ <strong>Transparan & Serentak:</strong> Seluruh anggota melihat putaran dan kandidat yang sama.
-                </div>
-                <div style="margin-top:6px;">✅ <strong>Riwayat Setiap Putaran:</strong> Apabila dilakukan lebih dari 1
-                  kali putaran (misal Putaran ke-1, ke-2, ke-3), seluruh hasilnya tercatat lengkap di <strong>Tabel
-                    History Putaran</strong> di bawah beserta putaran mana yang disahkan sebagai pemenang.</div>
-              </div>
-            </div>
           </div>
         </div>
 
@@ -2896,7 +3039,8 @@
         <!-- SUB-TAB 3: MONITORING PEMBAYARAN ARISAN (PERIODE AKTIF) -->
         <div class="sub-tab-panel" id="subTabMonitoringBayar">
           <div class="card-box">
-            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+            <div
+              style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
               <div>
                 <h4 style="margin-bottom:4px; border:none; padding:0;">
                   📊 Monitoring Pembayaran Arisan (Seluruh Anggota)
@@ -2906,8 +3050,11 @@
                 </div>
               </div>
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <label for="selectFilterMonitoringPeriode" style="font-size:0.82rem; font-weight:700; color:var(--text-secondary); margin:0;">Pilih Periode:</label>
-                <select id="selectFilterMonitoringPeriode" class="btn-secondary btn-sm" style="padding:4px 8px; border-radius:8px; font-weight:600;"></select>
+                <label for="selectFilterMonitoringPeriode"
+                  style="font-size:0.82rem; font-weight:700; color:var(--text-secondary); margin:0;">Pilih
+                  Periode:</label>
+                <select id="selectFilterMonitoringPeriode" class="btn-secondary btn-sm"
+                  style="padding:4px 8px; border-radius:8px; font-weight:600;"></select>
                 <button type="button" class="btn-secondary btn-sm" onclick="refreshMonitoringPembayaran()">
                   🔄 Refresh
                 </button>
@@ -2915,20 +3062,26 @@
             </div>
 
             <!-- Summary Badges & Filter Buttons -->
-            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:14px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px 14px;">
+            <div
+              style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:14px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px 14px;">
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button type="button" class="filter-pill-btn active" id="btnFilterMonSemua" onclick="setMonitoringStatusFilter('all')">
+                <button type="button" class="filter-pill-btn active" id="btnFilterMonSemua"
+                  onclick="setMonitoringStatusFilter('all')">
                   Semua (<span id="monCountTotal">0</span>)
                 </button>
-                <button type="button" class="filter-pill-btn" id="btnFilterMonSudah" onclick="setMonitoringStatusFilter('paid')" style="border-color:#bbf7d0; color:#15803d;">
+                <button type="button" class="filter-pill-btn" id="btnFilterMonSudah"
+                  onclick="setMonitoringStatusFilter('paid')" style="border-color:#bbf7d0; color:#15803d;">
                   ✓ Sudah Bayar (<span id="monCountPaid">0</span>)
                 </button>
-                <button type="button" class="filter-pill-btn" id="btnFilterMonBelum" onclick="setMonitoringStatusFilter('unpaid')" style="border-color:#fecaca; color:#b91c1c;">
+                <button type="button" class="filter-pill-btn" id="btnFilterMonBelum"
+                  onclick="setMonitoringStatusFilter('unpaid')" style="border-color:#fecaca; color:#b91c1c;">
                   ✕ Belum Bayar (<span id="monCountUnpaid">0</span>)
                 </button>
               </div>
               <div style="flex:1; max-width:280px; min-width:200px;">
-                <input type="text" id="searchMonitoringAnggota" placeholder="🔍 Cari nama anggota..." style="padding:6px 10px; font-size:0.84rem; border-radius:8px; border:1px solid #cbd5e1; width:100%;" oninput="renderMonitoringPembayaranTable()" />
+                <input type="text" id="searchMonitoringAnggota" placeholder="🔍 Cari nama anggota..."
+                  style="padding:6px 10px; font-size:0.84rem; border-radius:8px; border:1px solid #cbd5e1; width:100%;"
+                  oninput="renderMonitoringPembayaranTable()" />
               </div>
             </div>
 
@@ -2958,13 +3111,15 @@
         <!-- SUB-TAB 4: DAFTAR MUTASI KEUANGAN (DEBET & KREDIT) -->
         <div class="sub-tab-panel" id="subTabMutasiKeuangan">
           <div class="card-box">
-            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+            <div
+              style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
               <div>
                 <h4 style="margin-bottom:4px; border:none; padding:0;">
                   💰 Daftar Mutasi Keuangan (Debet & Kredit)
                 </h4>
                 <div style="font-size:0.86rem; color:var(--text-secondary);">
-                  Rekapitulasi riwayat arus kas masuk (Debet <code>adnan_Pembayaran</code>) dan keluar (Kredit <code>adnan_Pengeluaran</code>) • Urutan tanggal terbaru di atas.
+                  Rekapitulasi riwayat arus kas masuk (Debet <code>adnan_Pembayaran</code>) dan keluar (Kredit
+                  <code>adnan_Pengeluaran</code>) • Urutan tanggal terbaru di atas.
                 </div>
               </div>
               <div style="display:flex; gap:8px;">
@@ -2975,18 +3130,25 @@
             </div>
 
             <!-- Kartu Saldo & Total Mutasi -->
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:16px;">
+            <div
+              style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:16px;">
               <div style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:12px; padding:12px 16px;">
-                <div style="font-size:0.8rem; font-weight:700; color:#15803d; text-transform:uppercase;">🟢 Total Penerimaan (Debet)</div>
-                <div style="font-size:1.3rem; font-weight:800; color:#166534; margin-top:4px;" id="mutasiTotalDebet">Rp 0</div>
+                <div style="font-size:0.8rem; font-weight:700; color:#15803d; text-transform:uppercase;">🟢 Total
+                  Penerimaan (Debet)</div>
+                <div style="font-size:1.3rem; font-weight:800; color:#166534; margin-top:4px;" id="mutasiTotalDebet">Rp
+                  0</div>
               </div>
               <div style="background:#fef2f2; border:1.5px solid #fecaca; border-radius:12px; padding:12px 16px;">
-                <div style="font-size:0.8rem; font-weight:700; color:#b91c1c; text-transform:uppercase;">🔴 Total Pengeluaran (Kredit)</div>
-                <div style="font-size:1.3rem; font-weight:800; color:#991b1b; margin-top:4px;" id="mutasiTotalKredit">Rp 0</div>
+                <div style="font-size:0.8rem; font-weight:700; color:#b91c1c; text-transform:uppercase;">🔴 Total
+                  Pengeluaran (Kredit)</div>
+                <div style="font-size:1.3rem; font-weight:800; color:#991b1b; margin-top:4px;" id="mutasiTotalKredit">Rp
+                  0</div>
               </div>
               <div style="background:#f0f9ff; border:1.5px solid #bae6fd; border-radius:12px; padding:12px 16px;">
-                <div style="font-size:0.8rem; font-weight:700; color:#0369a1; text-transform:uppercase;">💎 Saldo Kas Berjalan</div>
-                <div style="font-size:1.3rem; font-weight:800; color:#0c4a6e; margin-top:4px;" id="mutasiSaldoAkhir">Rp 0</div>
+                <div style="font-size:0.8rem; font-weight:700; color:#0369a1; text-transform:uppercase;">💎 Saldo Kas
+                  Berjalan</div>
+                <div style="font-size:1.3rem; font-weight:800; color:#0c4a6e; margin-top:4px;" id="mutasiSaldoAkhir">Rp
+                  0</div>
               </div>
             </div>
 
@@ -3345,6 +3507,14 @@
                 </div>
 
                 <div class="form-group">
+                  <label for="bioStatusKepesertaan">Status Kepesertaan <span class="required-star">*</span></label>
+                  <select id="bioStatusKepesertaan" required>
+                    <option value="Peserta">Peserta</option>
+                    <option value="Partisipan">Partisipan</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
                   <label for="bioTempatLahir">Tempat Lahir</label>
                   <input type="text" id="bioTempatLahir" placeholder="Contoh: Jakarta" />
                 </div>
@@ -3355,8 +3525,56 @@
                 </div>
 
                 <div class="form-group full-width">
-                  <label for="bioPekerjaan">Pekerjaan / Aktivitas</label>
-                  <input type="text" id="bioPekerjaan" placeholder="Contoh: Wiraswasta / Karyawan / Ibu Rumah Tangga" />
+                  <label for="bioPekerjaanSelect">Pekerjaan / Aktivitas</label>
+                  <select id="bioPekerjaanSelect">
+                    <option value="">-- Pilih Pekerjaan / Aktivitas --</option>
+                    <option value="PNS">PNS</option>
+                    <option value="Peg.Swasta">Peg.Swasta</option>
+                    <option value="Wirausaha">Wirausaha</option>
+                    <option value="TNI/POLRI">TNI/POLRI</option>
+                    <option value="Petani">Petani</option>
+                    <option value="Nelayan">Nelayan</option>
+                    <option value="Lainnya">Lainnya</option>
+                    <option value="Tidak Bekerja">Tidak Bekerja</option>
+                  </select>
+                  <div id="bioPekerjaanManualBox" class="hidden" style="margin-top: 8px;">
+                    <input type="text" id="bioPekerjaanManual"
+                      placeholder="Sebutkan pekerjaan / aktivitas lainnya..." />
+                  </div>
+                </div>
+
+                <!-- URL GOOGLE MAPS LOKASI RUMAH & TOMBOL AMBIL / RESET LOKASI -->
+                <div class="form-group full-width"
+                  style="background:#f8fafc; border:1.5px solid var(--border); border-radius:12px; padding:12px 14px; margin-top:4px;">
+                  <label for="bioGoogleMapsUrl"
+                    style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+                    <span style="font-weight:700; color:var(--primary);">🗺️ Url Google Maps Lokasi Rumah
+                      (<code>google_maps_url</code>)</span>
+                    <span style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">(Deteksi GPS atau Input
+                      Link Maps)</span>
+                  </label>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                    <input type="url" id="bioGoogleMapsUrl" placeholder="https://maps.google.com/?q=..."
+                      style="flex:1; min-width:200px;" />
+                    <button type="button" class="btn-primary btn-sm" id="btnAmbilLokasiGps"
+                      style="padding:8px 14px; white-space:nowrap; display:inline-flex; align-items:center; gap:6px;">
+                      📍 Ambil Lokasi
+                    </button>
+                    <button type="button" class="btn-secondary btn-sm" id="btnResetLokasiGps"
+                      style="padding:8px 14px; white-space:nowrap; color:#dc2626; border-color:#fecaca; display:inline-flex; align-items:center; gap:6px;">
+                      🔄 Reset Lokasi
+                    </button>
+                    <a href="#" target="_blank" rel="noopener noreferrer" id="btnBukaLinkMapsPreview"
+                      class="btn-secondary btn-sm hidden"
+                      style="padding:8px 14px; white-space:nowrap; display:inline-flex; align-items:center; gap:6px; text-decoration:none; color:var(--primary);">
+                      ↗️ Buka Maps
+                    </a>
+                  </div>
+                  <small id="bioGpsStatusInfo"
+                    style="display:block; margin-top:6px; font-size:0.76rem; color:var(--text-muted);">
+                    Klik <strong>Ambil Lokasi</strong> untuk mendeteksi koordinat tempat tinggal Anda saat ini secara
+                    otomatis dari browser/perangkat.
+                  </small>
                 </div>
               </div>
 
@@ -3411,6 +3629,36 @@
           <div class="sub-tab-panel" id="tabKeluarga">
             <div class="card-box">
               <h4>3. Data Keluarga, Silsilah & Rekening Pencairan</h4>
+
+              <!-- UPLOAD FOTO KELUARGA (FILE LOKAL - DISIMPAN DI foto_kel_url) -->
+              <div class="form-group full-width"
+                style="margin-bottom: 20px; padding: 14px; background: #f8fafc; border: 1.5px dashed var(--border); border-radius: 12px;">
+                <label style="font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 6px;">
+                  <span>📸</span> Foto Keluarga (File Lokal &mdash; Disimpan pada header <code>foto_kel_url</code>)
+                </label>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; margin-bottom: 12px;">
+                  Pilih foto keluarga besar Anda dari file / folder lokal untuk ditampilkan pada Biodata Lengkap
+                  Anggota.
+                </p>
+                <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+                  <div id="bioFotoKelPreviewBox"
+                    style="width: 110px; height: 80px; border-radius: 10px; border: 2px solid var(--border); background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 2rem; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+                    👨‍👩‍👧‍👦
+                  </div>
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                    <button type="button" class="btn-secondary btn-sm" id="btnTriggerUploadFotoKel"
+                      style="display: inline-flex; align-items: center; gap: 6px;">
+                      📁 Upload Foto Keluarga (File Lokal)
+                    </button>
+                    <button type="button" class="btn-secondary btn-sm" id="btnHapusFotoKel"
+                      style="color: #dc2626; border-color: #fecaca; display: none;">
+                      🗑️ Hapus Foto
+                    </button>
+                    <input type="file" id="bioFotoKelFileInput" accept="image/*" class="hidden" />
+                  </div>
+                </div>
+              </div>
+
               <div class="form-grid">
                 <!-- Silsilah 1: Kakek Buyut & Nenek Buyut -->
                 <div class="form-group">
@@ -3560,13 +3808,50 @@
   <!-- ===================================================================
        MODAL 2: PREVIEW BUKTI PEMBAYARAN / FOTO GALERI / PDF PENGUMUMAN
        =================================================================== -->
-  <div class="modal-overlay hidden" id="mediaModal">
+  <div class="modal-overlay hidden" id="mediaModal" style="z-index: 100005;">
     <div class="modal-box">
       <div class="modal-header">
         <strong id="modalTitle">Pratinjau Dokumen / Bukti</strong>
         <button type="button" class="btn-secondary btn-sm" id="closeModalBtn">✕ Tutup</button>
       </div>
       <div class="modal-body center-media" id="modalBodyContent"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       MODAL: KONFIRMASI RESET HISTORY PUTARAN
+       =================================================================== -->
+  <div class="modal-overlay hidden" id="modalConfirmResetSpinHistory" style="z-index: 100010;">
+    <div class="modal-box"
+      style="max-width:460px; border-radius:18px; border:1px solid #fee2e2; box-shadow:0 25px 40px -5px rgba(220,38,38,0.3); overflow:hidden;">
+      <div
+        style="background:linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); color:#ffffff; padding:16px 20px; display:flex; align-items:center; justify-content:space-between;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-size:1.4rem;">⚠️</span>
+          <div>
+            <h4 style="margin:0; font-size:1.05rem; color:#ffffff; font-weight:800;">Konfirmasi Reset Putaran</h4>
+            <small style="color:#fecaca; font-size:0.75rem;">Tindakan ini akan mengosongkan riwayat putaran</small>
+          </div>
+        </div>
+        <button type="button" onclick="closeConfirmResetHistoryModal()"
+          style="border:none; background:rgba(255,255,255,0.2); width:30px; height:30px; border-radius:50%; font-size:1.2rem; cursor:pointer; color:#ffffff; display:flex; align-items:center; justify-content:center; line-height:1;">&times;</button>
+      </div>
+      <div style="padding:22px 20px; text-align:center;">
+        <p style="margin:0 0 16px; font-size:0.92rem; color:#334155; line-height:1.55;">
+          Apakah Anda yakin ingin <strong>mereset seluruh riwayat hasil putaran undian</strong>?<br />
+          Semua catatan putaran dan pemenang sementara akan dikosongkan kembali dari layar dan server.
+        </p>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:18px;">
+          <button type="button" class="btn-secondary" onclick="closeConfirmResetHistoryModal()"
+            style="padding:9px 20px; font-weight:700;">
+            Tidak, Batalkan
+          </button>
+          <button type="button" class="btn-primary" id="btnExecuteResetHistory"
+            style="background:#dc2626; border-color:#b91c1c; padding:9px 22px; font-weight:800; box-shadow:0 4px 12px rgba(220,38,38,0.35);">
+            Ya, Reset Sekarang
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -3735,63 +4020,80 @@
       </div>
 
       <!-- Body Form -->
-      <form id="formModalPengesahanPemenang" onsubmit="submitModalPengesahanPemenang(event)" style="padding:20px; overflow-y:auto; flex:1; display:flex; flex-direction:column; gap:14px; margin:0;">
+      <form id="formModalPengesahanPemenang" onsubmit="submitModalPengesahanPemenang(event)"
+        style="padding:20px; overflow-y:auto; flex:1; display:flex; flex-direction:column; gap:14px; margin:0;">
         <input type="hidden" id="modalSahHistoryId" value="" />
         <input type="hidden" id="modalSahWinnerId" value="" />
         <input type="hidden" id="modalSahWinnerUserId" value="" />
 
-        <div style="background:#f0fdfa; border:1px solid #99f6e4; border-radius:12px; padding:12px 14px; display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:0.86rem;">
+        <div
+          style="background:#f0fdfa; border:1px solid #99f6e4; border-radius:12px; padding:12px 14px; display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:0.86rem;">
           <div>
-            <span style="color:#0f766e; font-weight:600; display:block; font-size:0.75rem; text-transform:uppercase;">Periode Arisan:</span>
+            <span
+              style="color:#0f766e; font-weight:600; display:block; font-size:0.75rem; text-transform:uppercase;">Periode
+              Arisan:</span>
             <strong id="modalSahPeriodeLabel" style="color:#115e59; font-size:0.95rem;">Periode Ke-1</strong>
           </div>
           <div>
-            <span style="color:#0f766e; font-weight:600; display:block; font-size:0.75rem; text-transform:uppercase;">Bulan & Tahun:</span>
+            <span
+              style="color:#0f766e; font-weight:600; display:block; font-size:0.75rem; text-transform:uppercase;">Bulan
+              & Tahun:</span>
             <strong id="modalSahBulanTahun" style="color:#115e59; font-size:0.95rem;">-</strong>
           </div>
         </div>
 
         <div class="form-group" style="margin-bottom:0;">
-          <label style="font-weight:700; font-size:0.84rem; color:#334155;">Nama Pemenang Terpilih <span class="required-star">*</span></label>
-          <input type="text" id="modalSahNamaPemenang" readonly style="font-weight:800; color:#0f766e; background:#f8fafc; font-size:1rem;" />
+          <label style="font-weight:700; font-size:0.84rem; color:#334155;">Nama Pemenang Terpilih <span
+              class="required-star">*</span></label>
+          <input type="text" id="modalSahNamaPemenang" readonly
+            style="font-weight:800; color:#0f766e; background:#f8fafc; font-size:1rem;" />
         </div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
           <div class="form-group" style="margin-bottom:0;">
-            <label for="modalSahTanggalUndi" style="font-weight:700; font-size:0.84rem; color:#334155;">Tanggal Undi <span class="required-star">*</span></label>
+            <label for="modalSahTanggalUndi" style="font-weight:700; font-size:0.84rem; color:#334155;">Tanggal Undi
+              <span class="required-star">*</span></label>
             <input type="date" id="modalSahTanggalUndi" required />
           </div>
           <div class="form-group" style="margin-bottom:0;">
-            <label for="modalSahTotalDiterima" style="font-weight:700; font-size:0.84rem; color:#334155;">Total Diterima (Rp)</label>
-            <input type="number" id="modalSahTotalDiterima" min="0" step="any" placeholder="Masukkan total diterima" value="" />
+            <label for="modalSahTotalDiterima" style="font-weight:700; font-size:0.84rem; color:#334155;">Total Diterima
+              (Rp)</label>
+            <input type="number" id="modalSahTotalDiterima" min="0" step="any" placeholder="Masukkan total diterima"
+              value="" />
           </div>
         </div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
           <div class="form-group" style="margin-bottom:0;">
-            <label for="modalSahMetode" style="font-weight:700; font-size:0.84rem; color:#334155;">Metode Pencairan</label>
+            <label for="modalSahMetode" style="font-weight:700; font-size:0.84rem; color:#334155;">Metode
+              Pencairan</label>
             <select id="modalSahMetode" onchange="toggleModalSahBankDropdown()">
               <option value="Transfer Bank">Transfer Bank</option>
               <option value="Tunai">Tunai (Cash)</option>
             </select>
           </div>
           <div class="form-group" id="modalSahBankWrapper" style="margin-bottom:0;">
-            <label for="modalSahBank" style="font-weight:700; font-size:0.84rem; color:#334155;">Nama Bank Pencairan</label>
+            <label for="modalSahBank" style="font-weight:700; font-size:0.84rem; color:#334155;">Nama Bank
+              Pencairan</label>
             <select id="modalSahBank" class="bank-dropdown-select"></select>
           </div>
         </div>
 
         <div class="form-group" style="margin-bottom:0;">
-          <label for="modalSahKeterangan" style="font-weight:700; font-size:0.84rem; color:#334155;">Keterangan / Catatan Pengesahan</label>
+          <label for="modalSahKeterangan" style="font-weight:700; font-size:0.84rem; color:#334155;">Keterangan /
+            Catatan Pengesahan</label>
           <input type="text" id="modalSahKeterangan" placeholder="Keterangan pengesahan pemenang" />
         </div>
 
         <!-- Footer Actions -->
-        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:8px; padding-top:12px; border-top:1px solid #e2e8f0;">
-          <button type="button" onclick="closeModalPengesahanPemenang()" class="btn-secondary btn-sm" style="padding:8px 16px;">
+        <div
+          style="display:flex; justify-content:flex-end; gap:10px; margin-top:8px; padding-top:12px; border-top:1px solid #e2e8f0;">
+          <button type="button" onclick="closeModalPengesahanPemenang()" class="btn-secondary btn-sm"
+            style="padding:8px 16px;">
             Batal
           </button>
-          <button type="submit" class="btn-primary btn-sm" id="btnConfirmSahPemenang" style="width:auto; padding:8px 18px; font-weight:800;">
+          <button type="submit" class="btn-primary btn-sm" id="btnConfirmSahPemenang"
+            style="width:auto; padding:8px 18px; font-weight:800;">
             🏆 Konfirmasi Penetapan Pemenang
           </button>
         </div>
@@ -3819,48 +4121,56 @@
       </div>
 
       <!-- Body Form -->
-      <form id="formModalEditPemenang" onsubmit="submitModalEditPemenang(event)" style="padding:20px; overflow-y:auto; flex:1; display:flex; flex-direction:column; gap:14px; margin:0;">
+      <form id="formModalEditPemenang" onsubmit="submitModalEditPemenang(event)"
+        style="padding:20px; overflow-y:auto; flex:1; display:flex; flex-direction:column; gap:14px; margin:0;">
         <input type="hidden" id="editWinId" value="" />
         <input type="hidden" id="editWinOldPeriodeKe" value="" />
         <input type="hidden" id="editWinPeriodeId" value="" />
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
           <div class="form-group" style="margin-bottom:0;">
-            <label for="editWinPeriodeKe" style="font-weight:700; font-size:0.84rem; color:#334155;">Periode Ke- <span class="required-star">*</span></label>
+            <label for="editWinPeriodeKe" style="font-weight:700; font-size:0.84rem; color:#334155;">Periode Ke- <span
+                class="required-star">*</span></label>
             <input type="number" id="editWinPeriodeKe" min="1" required />
           </div>
           <div class="form-group" style="margin-bottom:0;">
-            <label for="editWinBulanTahun" style="font-weight:700; font-size:0.84rem; color:#334155;">Bulan & Tahun <span class="required-star">*</span></label>
+            <label for="editWinBulanTahun" style="font-weight:700; font-size:0.84rem; color:#334155;">Bulan & Tahun
+              <span class="required-star">*</span></label>
             <input type="text" id="editWinBulanTahun" required />
           </div>
         </div>
 
         <div class="form-group" style="margin-bottom:0;">
-          <label for="editWinNama" style="font-weight:700; font-size:0.84rem; color:#334155;">Nama Pemenang <span class="required-star">*</span></label>
+          <label for="editWinNama" style="font-weight:700; font-size:0.84rem; color:#334155;">Nama Pemenang <span
+              class="required-star">*</span></label>
           <input type="text" id="editWinNama" required style="font-weight:700;" />
         </div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
           <div class="form-group" style="margin-bottom:0;">
-            <label for="editWinTanggalUndi" style="font-weight:700; font-size:0.84rem; color:#334155;">Tanggal Undi <span class="required-star">*</span></label>
+            <label for="editWinTanggalUndi" style="font-weight:700; font-size:0.84rem; color:#334155;">Tanggal Undi
+              <span class="required-star">*</span></label>
             <input type="date" id="editWinTanggalUndi" required />
           </div>
           <div class="form-group" style="margin-bottom:0;">
-            <label for="editWinNominal" style="font-weight:700; font-size:0.84rem; color:#334155;">Total Diterima (Rp)</label>
+            <label for="editWinNominal" style="font-weight:700; font-size:0.84rem; color:#334155;">Total Diterima
+              (Rp)</label>
             <input type="number" id="editWinNominal" min="0" step="any" required />
           </div>
         </div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
           <div class="form-group" style="margin-bottom:0;">
-            <label for="editWinMetode" style="font-weight:700; font-size:0.84rem; color:#334155;">Metode Pencairan</label>
+            <label for="editWinMetode" style="font-weight:700; font-size:0.84rem; color:#334155;">Metode
+              Pencairan</label>
             <select id="editWinMetode" onchange="toggleModalEditWinBankDropdown()">
               <option value="Transfer Bank">Transfer Bank</option>
               <option value="Tunai">Tunai (Cash)</option>
             </select>
           </div>
           <div class="form-group" id="editWinBankWrapper" style="margin-bottom:0;">
-            <label for="editWinBank" style="font-weight:700; font-size:0.84rem; color:#334155;">Nama Bank Pencairan</label>
+            <label for="editWinBank" style="font-weight:700; font-size:0.84rem; color:#334155;">Nama Bank
+              Pencairan</label>
             <select id="editWinBank" class="bank-dropdown-select"></select>
           </div>
         </div>
@@ -3871,11 +4181,14 @@
         </div>
 
         <!-- Footer Actions -->
-        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:8px; padding-top:12px; border-top:1px solid #e2e8f0;">
-          <button type="button" onclick="closeModalEditPemenang()" class="btn-secondary btn-sm" style="padding:8px 16px;">
+        <div
+          style="display:flex; justify-content:flex-end; gap:10px; margin-top:8px; padding-top:12px; border-top:1px solid #e2e8f0;">
+          <button type="button" onclick="closeModalEditPemenang()" class="btn-secondary btn-sm"
+            style="padding:8px 16px;">
             Batal
           </button>
-          <button type="submit" class="btn-primary btn-sm" id="btnSaveEditPemenang" style="width:auto; padding:8px 18px; font-weight:800; background:#0284c7; border-color:#0284c7;">
+          <button type="submit" class="btn-primary btn-sm" id="btnSaveEditPemenang"
+            style="width:auto; padding:8px 18px; font-weight:800; background:#0284c7; border-color:#0284c7;">
             💾 Simpan Perubahan
           </button>
         </div>
@@ -3909,29 +4222,35 @@
 
         <p style="margin-top:0;">Apakah Anda yakin ingin menghapus data pemenang berikut?</p>
 
-        <div style="background:#fff1f2; border:1.5px solid #fecdd3; border-radius:12px; padding:12px 14px; margin-bottom:14px;">
+        <div
+          style="background:#fff1f2; border:1.5px solid #fecdd3; border-radius:12px; padding:12px 14px; margin-bottom:14px;">
           <div style="font-size:0.82rem; color:#9f1239; margin-bottom:4px;">Periode & Pemenang:</div>
           <strong style="font-size:1.05rem; color:#881337; display:block;" id="delWinDetailText">-</strong>
         </div>
 
         <p style="font-size:0.8rem; color:#64748b; margin-bottom:0;">
-          ⚠️ Status pemenang pada periode ini akan dikosongkan dan anggota yang bersangkutan akan kembali berstatus dapat diundi pada putaran berikutnya.
+          ⚠️ Status pemenang pada periode ini akan dikosongkan dan anggota yang bersangkutan akan kembali berstatus
+          dapat diundi pada putaran berikutnya.
         </p>
       </div>
 
       <!-- Footer Actions -->
-      <div style="padding:14px 20px; border-top:1px solid #fee2e2; display:flex; justify-content:flex-end; gap:10px; background:#fff5f5;">
-        <button type="button" onclick="closeModalHapusPemenang()" class="btn-secondary btn-sm" style="padding:8px 16px;">
+      <div
+        style="padding:14px 20px; border-top:1px solid #fee2e2; display:flex; justify-content:flex-end; gap:10px; background:#fff5f5;">
+        <button type="button" onclick="closeModalHapusPemenang()" class="btn-secondary btn-sm"
+          style="padding:8px 16px;">
           Batal
         </button>
-        <button type="button" onclick="executeConfirmedDeletePemenang()" class="btn-primary btn-sm" id="btnExecuteDeletePemenang" style="width:auto; padding:8px 18px; font-weight:800; background:#dc2626; border-color:#dc2626;">
+        <button type="button" onclick="executeConfirmedDeletePemenang()" class="btn-primary btn-sm"
+          id="btnExecuteDeletePemenang"
+          style="width:auto; padding:8px 18px; font-weight:800; background:#dc2626; border-color:#dc2626;">
           🗑️ Ya, Hapus Pemenang
         </button>
       </div>
     </div>
   </div>
 
-  <script src="js/app.js?v=20261103g"></script>
+  <script src="js/app.js?v=20261205a"></script>
 </body>
 
 </html>

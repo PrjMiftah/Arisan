@@ -58,6 +58,9 @@ CREATE TABLE IF NOT EXISTS public."adnan_DataAnggota" (
     jumlah_ikut_arisan INTEGER DEFAULT 1,
     foto_url TEXT,
     foto TEXT,
+    foto_kel_url TEXT,
+    google_maps_url TEXT,
+    status_kepesertaan TEXT DEFAULT 'Peserta',
     status_aktif BOOLEAN DEFAULT true,
     sudah_menang BOOLEAN DEFAULT false,
     periode_menang_ke INTEGER,
@@ -67,6 +70,9 @@ CREATE TABLE IF NOT EXISTS public."adnan_DataAnggota" (
 
 ALTER TABLE public."adnan_DataAnggota" ADD COLUMN IF NOT EXISTS foto_url TEXT;
 ALTER TABLE public."adnan_DataAnggota" ADD COLUMN IF NOT EXISTS foto TEXT;
+ALTER TABLE public."adnan_DataAnggota" ADD COLUMN IF NOT EXISTS foto_kel_url TEXT;
+ALTER TABLE public."adnan_DataAnggota" ADD COLUMN IF NOT EXISTS google_maps_url TEXT;
+ALTER TABLE public."adnan_DataAnggota" ADD COLUMN IF NOT EXISTS status_kepesertaan TEXT DEFAULT 'Peserta';
 ALTER TABLE public."adnan_DataAnggota" ADD COLUMN IF NOT EXISTS user_id TEXT;
 ALTER TABLE public."adnan_DataAnggota" ADD COLUMN IF NOT EXISTS nama_panggilan TEXT;
 ALTER TABLE public."adnan_DataAnggota" ADD COLUMN IF NOT EXISTS jenis_kelamin TEXT;
