@@ -1504,7 +1504,7 @@ function computePeriodeArisanPemasukanTotals() {
   const activePeriods = getActivePeriodeList();
   const activePeriode = activePeriods[0] || null;
 
-  const activeKet = activePeriode && activePeriode.keterangan ? String(activePeriode.keterangan).trim().toLowerCase() : '';
+  const activeKet = activePeriode && activePeriode.keterangan ? stripInternalMetaFromKeterangan(activePeriode.keterangan).trim().toLowerCase() : '';
   const activeId = activePeriode && activePeriode.id ? String(activePeriode.id).trim().toLowerCase() : '';
   const activeNo = activePeriode && activePeriode.periode_ke != null ? String(activePeriode.periode_ke).trim() : '';
   const activeBulan = activePeriode && activePeriode.bulan_tahun ? String(activePeriode.bulan_tahun).trim().toLowerCase() : '';
@@ -1557,7 +1557,7 @@ function computePeriodeArisanPemasukanTotals() {
     sumArisan += Number(sp.uang_arisan || 0);
     sumKas += Number(sp.uang_kas || 0);
     sumKonsumsi += Number(sp.uang_konsumsi || 0);
-    sumTotal += Number(sp.total_rincian || p.nominal || 0);
+    sumTotal += Number(p.nominal || 0);
   });
 
   totalSplitArisanPeriode = sumArisan;
@@ -1674,7 +1674,7 @@ function renderTransparencyBreakdown(activeFilter = 'Uang Arisan') {
       const sp = getPaymentSplitValues(r);
       // Tambahkan nominal untuk seluruh transaksi valid (kecuali ditolak)
       if (String(r.status || '').toLowerCase() !== 'ditolak') {
-        summaryByPeriod[perLabel].total += Number(sp.total_rincian || r.nominal || 0);
+        summaryByPeriod[perLabel].total += Number(r.nominal || 0);
         summaryByPeriod[perLabel].uang_arisan += Number(sp.uang_arisan || 0);
         summaryByPeriod[perLabel].uang_kas += Number(sp.uang_kas || 0);
         summaryByPeriod[perLabel].uang_konsumsi += Number(sp.uang_konsumsi || 0);
@@ -1702,7 +1702,7 @@ function renderTransparencyBreakdown(activeFilter = 'Uang Arisan') {
           <th>Uang Arisan</th>
           <th>Uang Kas</th>
           <th>Konsumsi</th>
-          <th>Total Rincian</th>
+          <th>Total</th>
           <th>Bukti</th>
           <th>Status</th>
         </tr>
@@ -1711,11 +1711,12 @@ function renderTransparencyBreakdown(activeFilter = 'Uang Arisan') {
 
     const periodKeys = Object.keys(summaryByPeriod).sort();
 
+    const allArisanNominalTotal = arisanPayments.reduce((acc, r) => acc + Number(r.nominal || 0), 0);
     const periodCards = [
       {
         key: 'Uang Arisan',
         title: '  Total Pemasukan Arisan',
-        amount: totalPemasukanArisan,
+        amount: allArisanNominalTotal,
         count: `${arisanPayments.length} Transaksi Tercatat`
       },
       ...periodKeys.map((k) => {
@@ -1776,7 +1777,7 @@ function renderTransparencyBreakdown(activeFilter = 'Uang Arisan') {
         const sp = getPaymentSplitValues(r);
         const cleanKet = stripInternalMetaFromKeterangan(r.keterangan);
         const perLabel = getPaymentPeriodeArisanLabel(r);
-        const totalRincianVal = sp.total_rincian || Number(r.nominal || 0);
+        const totalRincianVal = Number(r.nominal || 0);
 
         return `
           <tr>
@@ -1998,7 +1999,7 @@ function renderTransparencyBreakdown(activeFilter = 'Uang Arisan') {
       const sp = getPaymentSplitValues(r);
       const isArs = isJenisArisan(r);
       const cleanKet = stripInternalMetaFromKeterangan(r.keterangan);
-      const nominalMasuk = isArs ? Number(sp.total_rincian || r.nominal || 0) : Number(r.nominal || 0);
+      const nominalMasuk = Number(r.nominal || 0);
       const perLabel = getPaymentPeriodeArisanLabel(r);
       const sumberText = isArs
         ? `Pembayaran Arisan (${perLabel})`
@@ -2742,7 +2743,7 @@ function renderPembayaranTableRows() {
     const emptyMsg = adminFlag
       ? 'Belum ada transaksi pembayaran untuk filter peserta yang dipilih.'
       : 'Belum ada riwayat pembayaran atas nama akun Anda.';
-    tbody.innerHTML = `<tr><td colspan="13" style="text-align:center; color:var(--text-muted);">${emptyMsg}</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:var(--text-muted);">${emptyMsg}</td></tr>`;
     return;
   }
 
@@ -2787,7 +2788,7 @@ function renderPembayaranTableRows() {
       const cleanKet = stripInternalMetaFromKeterangan(r.keterangan);
       const periodeArisanLabel = getPaymentPeriodeArisanLabel(r);
       const dibayarkanVal = isArs ? sp.dibayarkan_pemenang : Number(r.nominal || 0);
-      const totalRincianVal = isArs ? sp.total_rincian : Number(r.nominal || 0);
+      const totalNominalVal = Number(r.nominal || 0);
 
       return `
         <tr>
@@ -2799,10 +2800,7 @@ function renderPembayaranTableRows() {
           </td>
           <td>${r.jenis_bayar || 'Uang Arisan'}</td>
           <td><strong>${periodeArisanLabel}</strong></td>
-          <td>${isArs ? `<span style="color:var(--primary); font-weight:700;">${formatRupiah(sp.uang_arisan)}</span>` : '<span style="color:#94a3b8;">-</span>'}</td>
-          <td>${isArs ? `<span style="color:#0284c7; font-weight:700;">${formatRupiah(sp.uang_konsumsi)}</span>` : '<span style="color:#94a3b8;">-</span>'}</td>
-          <td>${isArs ? `<span style="color:#b45309; font-weight:700;">${formatRupiah(sp.uang_kas)}</span><br><small style="color:#b45309; font-size:0.7rem;">(Masuk Kas)</small>` : '<span style="color:#94a3b8;">-</span>'}</td>
-          <td><strong>${formatRupiah(totalRincianVal)}</strong></td>
+          <td><strong>${formatRupiah(totalNominalVal)}</strong></td>
           <td>
             <strong style="color:#15803d;">${formatRupiah(dibayarkanVal)}</strong>
             ${isArs ? `<br><small style="color:#15803d; font-size:0.7rem;">Arisan + Konsumsi</small>` : ''}
@@ -2852,7 +2850,7 @@ async function loadPembayaranData() {
     renderMonitoringPembayaranTable();
     renderMutasiKeuanganTable();
   } catch (err) {
-    tbody.innerHTML = `<tr><td colspan="13" style="text-align:center; color:#dc2626;">${err.message}</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:#dc2626;">${err.message}</td></tr>`;
   }
 }
 
